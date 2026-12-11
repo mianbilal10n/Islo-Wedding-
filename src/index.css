@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAF7F0;
+  --color-cream: #FFFDF8;
+  --color-champagne: #C6A46A;
+  --color-soft-gold: #E5D3A5;
+  --color-antique-gold: #A8874E;
+  --color-blush: #EEDBD7;
+  --color-dusty-rose: #C99A9B;
+  --color-deep-brown: #40352F;
+  --color-soft-taupe: #81766B;
+  --color-espresso: #211C19;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+  --font-script: "Allura", cursive;
+  --font-urdu: "Noto Nastaliq Urdu", "Cormorant Garamond", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF7F0;
+    color: #40352F;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FAF7F0;
+    color: #40352F;
+  }
+
+  /* Respect user motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Custom typography helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-sans-body {
+  font-family: var(--font-sans);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.15;
+}
+
+/* RTL Urdu adjustments */
+[dir="rtl"] .font-display,
+[dir="rtl"] .font-editorial,
+[dir="rtl"] .font-sans-body {
+  font-family: var(--font-urdu);
+  letter-spacing: 0 !important;
+  line-height: 2.05;
+}
+
+/* Outlined editorial marquee text */
+.marquee-outline {
+  -webkit-text-stroke: 1px rgba(198, 164, 106, 0.55);
+  color: transparent;
+  transition: color 0.4s ease, -webkit-text-stroke-color 0.4s ease;
+}
+
+.marquee-outline:hover {
+  color: rgba(198, 164, 106, 0.16);
+  -webkit-text-stroke-color: rgba(198, 164, 106, 0.9);
+}
+
+/* Infinite marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-slow {
+  animation: marquee-scroll 42s linear infinite;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+[dir="rtl"] .animate-marquee-slow {
+  animation-direction: reverse;
+}
+
+/* Gentle 6-second bounce for floating WhatsApp CTA */
+@keyframes gentle-wa-bounce {
+  0%, 84%, 100% {
+    transform: translateY(0);
+  }
+  88% {
+    transform: translateY(-7px);
+  }
+  92% {
+    transform: translateY(0);
+  }
+  95% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-wa-bounce {
+  animation: gentle-wa-bounce 6s ease-in-out infinite;
+}
+
+/* Editorial scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF7F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C6A46A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A8874E;
+}
+
+/* Champagne gold wipe fill button */
+.btn-gold-wipe {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-gold-wipe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #C6A46A;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+
+[dir="rtl"] .btn-gold-wipe::before {
+  transform-origin: right;
+}
+
+.btn-gold-wipe:hover::before {
+  transform: scaleX(1);
+}

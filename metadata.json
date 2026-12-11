@@ -1,0 +1,6 @@
+{
+  "name": "Islo Wedding",
+  "description": "Luxury Pakistani wedding planning, bespoke event design, and timeless celebration styling by Islo Wedding.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
